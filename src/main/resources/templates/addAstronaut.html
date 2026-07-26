@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{addAstronaut.title}"></title>
+  <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        th:href="@{/webjars/bootstrap-icons/1.11.3/font/bootstrap-icons.css}">
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+  <script defer th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}"
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+<header class="bg-dark p-3 g-0">
+  <nav th:fragment="navigation" class="navbar col-4">
+    <a th:href="@{/astronauts}" th:text="#{nav.astronauts}" class="text-light  link-underline link-underline-opacity-0
+    link-underline-opacity-100-hover"></a>
+    <a th:href="@{/missions}" th:text="#{nav.missions}" class="text-light link-underline link-underline-opacity-0
+    link-underline-opacity-100-hover"></a>
+    <a th:href="@{/astronauts/add}" th:text="#{nav.addAstronaut}" class="text-light link-underline link-underline-opacity-0
+    link-underline-opacity-100-hover"></a>
+    <a th:href="@{/missions/add}" th:text="#{nav.addMission}" class="text-light link-underline link-underline-opacity-0
+    link-underline-opacity-100-hover"></a>
+    <a th:href="@{/sealion}" th:text="#{nav.sealion}" class="text-light link-underline link-underline-opacity-0
+    link-underline-opacity-100-hover"></a>
+  </nav>
+  <h1 th:text="#{addAstronaut.heading}" class="text-light"></h1>
+</header>
+<div class="container-fluid">
+  <div class="row min-vh-100 align-items-center justify-content-center w-100">
+    <div class="col-3 border border-5 border-black rounded-4 overflow-hidden">
+      <form action="/astronauts/add" method="post" class="p-3" th:object="${astronaut}">
+        <label th:for="${#ids.next('fullName')}" th:text="#{addAstronaut.fullName}" class="form-label"></label>
+        <input type="text" th:field="*{fullName}" class="form-control"
+               th:classappend="${#fields.hasErrors('fullName')} ? 'is-invalid'">
+        <div class="invalid-feedback" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></div>
+        <label th:for="${#ids.next('birthDate')}" th:text="#{addAstronaut.birthDate}" class="form-label"></label>
+        <input type="date" th:field="*{birthDate}" class="form-control"
+               th:classappend="${#fields.hasErrors('birthDate')} ? 'is-invalid'">
+        <div class="invalid-feedback" th:if="${#fields.hasErrors('birthDate')}" th:errors="*{birthDate}"></div>
+        <label th:for="${#ids.next('missionsCompleted')}" th:text="#{addAstronaut.missionsCompleted}" class="form-label"></label>
+        <input type="number" th:field="*{missionsCompleted}" class="form-control"
+               th:classappend="${#fields.hasErrors('missionsCompleted')} ? 'is-invalid'">
+        <div class="invalid-feedback" th:if="${#fields.hasErrors('missionsCompleted')}" th:errors="*{missionsCompleted}"></div>
+        <label th:for="${#ids.next('salary')}" th:text="#{addAstronaut.salary}" class="form-label"></label>
+        <input type="number" th:field="*{salary}" class="form-control"
+               th:classappend="${#fields.hasErrors('salary')} ? 'is-invalid'">
+        <div class="invalid-feedback" th:if="${#fields.hasErrors('salary')}" th:errors="*{salary}"></div>
+        <label th:for="${#ids.next('specialization')}" th:text="#{addAstronaut.specialization}" class="form-label"></label>
+        <select th:field="*{specialization}" class="form-select">
+          <option th:each="specialization : ${specializations}"
+                  th:value="${specialization.name()}"
+                  th:text="${specialization}"></option>
+        </select>
+        <div class="form-check my-2">
+          <label th:for="${#ids.next('active')}" th:text="#{addAstronaut.isActive}" class="form-check-label"></label>
+          <input type="checkbox" th:field="*{active}" class="form-check-input">
+          <input type="hidden" name="active" value="false">
+        </div>
+        <div class="d-flex justify-content-center">
+          <button type="submit" th:text="#{addAstronaut.submit}" class="btn btn-primary m-1"></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<footer th:fragment="footer" class="bg-dark text-light text-center py-3">
+  &copy; MICHAEL CHEREDNICHENKO 2025
+</footer>
+</body>
+</html>

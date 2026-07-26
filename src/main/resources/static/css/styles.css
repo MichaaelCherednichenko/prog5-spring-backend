@@ -1,0 +1,22 @@
+body {
+    background-color: antiquewhite;
+}
+.success {
+    background-color: green;
+}
+
+.failed {
+    background-color: red;
+}
+
+.active {
+    background-color: green;
+}
+
+.retired {
+    background-color: red;
+}
+
+.history {
+    color: green;
+}

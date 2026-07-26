@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{sealion.title}"></title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.3/font/bootstrap-icons.css}">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <script defer th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}"></script>
+</head>
+<body>
+<header class="bg-dark p-3 row">
+    <nav th:insert="~{addAstronaut::navigation}"></nav>
+    <h1 th:text="#{sealion.heading}" class="text-light"></h1>
+</header>
+<main class="min-vh-100 p-3">
+    <img th:src="@{/images/sealion.gif}" th:alt="#{sealion.alt}">
+    <div class="m-3 ms-0">
+        <a th:href="@{/sealion/free-vbucks}">
+            <img th:src="@{/images/freevbucks.png}" alt="Free V-Bucks" height="200">
+        </a>
+    </div>
+</main>
+<footer th:insert="~{addAstronaut::footer}"></footer>
+</body>
+</html>
