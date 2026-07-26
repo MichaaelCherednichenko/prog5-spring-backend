@@ -1,0 +1,15 @@
+### Fetch assignments for an existing mission - 200 OK
+GET http://localhost:8080/api/missions/1/assignments
+Accept: application/json
+
+### Fetch assignments for a missing mission - 404 Not Found
+GET http://localhost:8080/api/missions/999/assignments
+Accept: application/json
+
+### Delete an existing assignment - 204 No Content
+DELETE http://localhost:8080/api/missions/5/assignments/8
+Accept: application/json
+
+### Delete the same assignment again - 404 Not Found
+DELETE http://localhost:8080/api/missions/5/assignments/8
+Accept: application/json

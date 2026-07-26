@@ -14,11 +14,17 @@ public interface MissionRepository extends JpaRepository<Mission, Integer> {
 
     @Query("""
             select distinct m from Mission m
-            left join fetch m.assignments ma
-            left join fetch ma.astronaut
             left join fetch m.spacecraft s
             left join fetch s.missions
             where m.id = :id
             """)
     Optional<Mission> findByIdWithDetails(int id);
+
+    @Query("""
+            select distinct m from Mission m
+            left join fetch m.assignments ma
+            left join fetch ma.astronaut
+            where m.id = :id
+            """)
+    Optional<Mission> findByIdWithAssignments(int id);
 }
