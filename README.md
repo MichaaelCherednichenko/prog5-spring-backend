@@ -95,6 +95,7 @@ HTTP/1.1 404 Not Found
 Content-Length: 0
 ```
 
+
 ### Deleting an existing mission assignment - No Content
 
 Request:
@@ -119,6 +120,180 @@ Request:
 ```http
 DELETE http://localhost:8080/api/missions/5/assignments/8
 Accept: application/json
+```
+
+Response:
+
+```http
+HTTP/1.1 404 Not Found
+Content-Length: 0
+```
+
+
+## Week 3
+
+### Creating a mission assignment - Created
+
+Request:
+
+```http
+POST http://localhost:8080/api/missions/2/assignments
+Accept: application/json
+Content-Type: application/json
+
+{
+  "astronautId": 5,
+  "role": "Science Officer",
+  "crewPosition": 2
+}
+```
+
+Response:
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{
+  "id": 9,
+  "astronautId": 5,
+  "astronautName": "Sally Ride",
+  "role": "Science Officer",
+  "crewPosition": 2
+}
+```
+
+### Creating a mission assignment - Bad Request
+
+Request:
+
+```http
+POST http://localhost:8080/api/missions/2/assignments
+Accept: application/json
+Content-Type: application/json
+
+{
+  "role": "Pilot",
+  "crewPosition": 0
+}
+```
+
+Response:
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Length: 0
+```
+
+### Creating an assignment for a missing mission - Not Found
+
+Request:
+
+```http
+POST http://localhost:8080/api/missions/999/assignments
+Accept: application/json
+Content-Type: application/json
+
+{
+  "astronautId": 5,
+  "role": "Science Officer",
+  "crewPosition": 1
+}
+```
+
+Response:
+
+```http
+HTTP/1.1 404 Not Found
+Content-Length: 0
+```
+
+### Creating a duplicate mission assignment - Conflict
+
+Request:
+
+```http
+POST http://localhost:8080/api/missions/1/assignments
+Accept: application/json
+Content-Type: application/json
+
+{
+  "astronautId": 1,
+  "role": "Commander",
+  "crewPosition": 1
+}
+```
+
+Response:
+
+```http
+HTTP/1.1 409 Conflict
+Content-Length: 0
+```
+
+### Updating a mission assignment - OK
+
+Request:
+
+```http
+PATCH http://localhost:8080/api/missions/2/assignments/4
+Accept: application/json
+Content-Type: application/merge-patch+json
+
+{
+  "role": "Flight Engineer",
+  "crewPosition": 2
+}
+```
+
+Response:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": 4,
+  "astronautId": 4,
+  "astronautName": "Chris Hadfield",
+  "role": "Flight Engineer",
+  "crewPosition": 2
+}
+```
+
+### Updating a mission assignment - Bad Request
+
+Request:
+
+```http
+PATCH http://localhost:8080/api/missions/2/assignments/4
+Accept: application/json
+Content-Type: application/merge-patch+json
+
+{
+  "crewPosition": 0
+}
+```
+
+Response:
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Length: 0
+```
+
+### Updating a missing mission assignment - Not Found
+
+Request:
+
+```http
+PATCH http://localhost:8080/api/missions/2/assignments/999
+Accept: application/json
+Content-Type: application/merge-patch+json
+
+{
+  "role": "Pilot"
+}
 ```
 
 Response:

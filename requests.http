@@ -10,6 +10,77 @@ Accept: application/json
 DELETE http://localhost:8080/api/missions/5/assignments/8
 Accept: application/json
 
+### Add a mission assignment - 201 Created
+POST http://localhost:8080/api/missions/2/assignments
+Accept: application/json
+Content-Type: application/json
+
+{
+  "astronautId": 5,
+  "role": "Science Officer",
+  "crewPosition": 2
+}
+
+### Add an invalid mission assignment - 400 Bad Request
+POST http://localhost:8080/api/missions/2/assignments
+Accept: application/json
+Content-Type: application/json
+
+{
+  "role": "Pilot",
+  "crewPosition": 0
+}
+
+### Add an assignment to a missing mission - 404 Not Found
+POST http://localhost:8080/api/missions/999/assignments
+Accept: application/json
+Content-Type: application/json
+
+{
+  "astronautId": 5,
+  "role": "Science Officer",
+  "crewPosition": 1
+}
+
+### Add a duplicate mission assignment - 409 Conflict
+POST http://localhost:8080/api/missions/1/assignments
+Accept: application/json
+Content-Type: application/json
+
+{
+  "astronautId": 1,
+  "role": "Commander",
+  "crewPosition": 1
+}
+
+### Update a mission assignment - 200 OK
+PATCH http://localhost:8080/api/missions/2/assignments/4
+Accept: application/json
+Content-Type: application/merge-patch+json
+
+{
+  "role": "Flight Engineer",
+  "crewPosition": 2
+}
+
+### Update a mission assignment with invalid data - 400 Bad Request
+PATCH http://localhost:8080/api/missions/2/assignments/4
+Accept: application/json
+Content-Type: application/merge-patch+json
+
+{
+  "crewPosition": 0
+}
+
+### Update a missing mission assignment - 404 Not Found
+PATCH http://localhost:8080/api/missions/2/assignments/999
+Accept: application/json
+Content-Type: application/merge-patch+json
+
+{
+  "role": "Pilot"
+}
+
 ### Delete the same assignment again - 404 Not Found
 DELETE http://localhost:8080/api/missions/5/assignments/8
 Accept: application/json

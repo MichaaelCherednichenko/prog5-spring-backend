@@ -6,7 +6,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @Transactional(readOnly = true)
@@ -36,25 +35,6 @@ public class MissionService {
         return missionRepository.findByIdWithDetails(id).orElseThrow();
     }
 
-    public Optional<List<MissionAssignment>> getAssignmentsForMission(int missionId) {
-        return missionRepository.findByIdWithAssignments(missionId)
-                .map(mission -> mission.getAssignments().stream()
-                        .sorted((first, second) -> Integer.compare(first.getCrewPosition(), second.getCrewPosition()))
-                        .toList());
-    }
-
-    @Transactional
-    public boolean deleteAssignment(int missionId, int assignmentId) {
-        Optional<MissionAssignment> assignment = assignmentRepository.findByIdAndMissionId(assignmentId, missionId);
-
-        if (assignment.isEmpty()) {
-            return false;
-        }
-
-        assignmentRepository.delete(assignment.get());
-        return true;
-    }
-
     @Transactional
     public void insertFormMission(Mission mission, Astronaut astronaut) {
         if (astronaut.getId() == 0) astronautRepository.save(astronaut);
@@ -74,4 +54,5 @@ public class MissionService {
         spacecraft.getMissions().forEach(mission -> mission.setSpacecraft(null));
         spacecraftRepository.delete(spacecraft);
     }
+
 }

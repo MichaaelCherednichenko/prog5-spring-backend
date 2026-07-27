@@ -35,9 +35,31 @@ public class MissionAssignment {
         this.crewPosition = crewPosition;
     }
 
-    public int getId() { return id; }
-    public Mission getMission() { return mission; }
-    public Astronaut getAstronaut() { return astronaut; }
-    public CrewRole getRole() { return role; }
-    public int getCrewPosition() { return crewPosition; }
+    public int getId() {
+        return id;
+    }
+
+    public Mission getMission() {
+        return mission;
+    }
+
+    public Astronaut getAstronaut() {
+        return astronaut;
+    }
+
+    public CrewRole getRole() {
+        return role;
+    }
+
+    public int getCrewPosition() {
+        return crewPosition;
+    }
+
+    public void changeRole(CrewRole role) {
+        this.role = role;
+    }
+
+    public void changeCrewPosition(int crewPosition) {
+        this.crewPosition = crewPosition;
+    }
 }

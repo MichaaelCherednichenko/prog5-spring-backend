@@ -59,6 +59,8 @@ public class MissionController {
     public String missionDetail(@PathVariable int id, Model model) {
         Mission mission = missionService.getMissionByIdWithAstronautsAndSpacecraftMissions(id);
         model.addAttribute("mission", mission);
+        model.addAttribute("astronauts", astronautService.getAstronauts());
+        model.addAttribute("crewRoles", CrewRole.values());
         log.debug("Mission detail shown: {}", mission);
         return "missionDetail";
     }
