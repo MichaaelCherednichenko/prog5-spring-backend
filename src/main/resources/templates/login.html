@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.3/font/bootstrap-icons.css}">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <script defer th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}"></script>
+    <title>Login</title>
+</head>
+<body>
+<section class="container-fluid min-vh-100 d-flex align-items-center p-3">
+    <div class="row justify-content-center w-100">
+        <h1 class="text-center">Who are you, warrior?</h1>
+        <div class="col-2 p-4">
+            <form th:action="@{/login}" method="post">
+                <label for="username" class="form-label">
+                    Username
+                    <input id="username" name="username">
+                </label>
+                <label for="password" class="form-label">
+                    Password
+                    <input id="password" name="password" type="password">
+                </label>
+                <button type="submit" class="btn btn-primary">Log in</button>
+                <a th:href="@{/astronauts}" class="btn btn-secondary">
+                    Nah I'd win
+                </a>
+            </form>
+        </div>
+        <p class="text-center">Test users: <br>KingOfThisApplication yesking <br>MerePeasant iamworthnothing</p>
+        <p th:if="${param.error}" class="text-danger text-center">
+            Check ts again, I do NOT know this guy.
+        </p>
+    </div>
+</section>
+</body>
+</html>

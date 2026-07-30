@@ -37,6 +37,19 @@ Stop Spring Boot with Ctrl+C.
 Stop the PostgreSQL container with:
 docker compose down
 
+## Week 4
+
+The following users are created by the seeding routine:
+
+- Login: `KingOfThisApplication` — Password: `yesking`
+- Login: `MerePeasant` — Password: `iamworthnothing`
+
+[Public page — astronauts](http://localhost:8080/astronauts)
+
+[Authentication required — add an astronaut](http://localhost:8080/astronauts/add)
+
+The public mission detail pages show general mission information to everyone. Logged-in users additionally see the astronaut assignments, crew roles, and crew positions.
+
 ## Week 2
 
 ### Fetching assignments for an existing mission - OK

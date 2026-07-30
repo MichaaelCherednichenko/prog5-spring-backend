@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title th:text="#{addAstronaut.title}"></title>
@@ -13,24 +14,33 @@
 </head>
 <body>
 <header class="bg-dark p-3 g-0">
-  <nav th:fragment="navigation" class="navbar col-4">
+  <nav th:fragment="navigation" class="navbar d-flex justify-content-start gap-3">
     <a th:href="@{/astronauts}" th:text="#{nav.astronauts}" class="text-light  link-underline link-underline-opacity-0
     link-underline-opacity-100-hover"></a>
     <a th:href="@{/missions}" th:text="#{nav.missions}" class="text-light link-underline link-underline-opacity-0
     link-underline-opacity-100-hover"></a>
-    <a th:href="@{/astronauts/add}" th:text="#{nav.addAstronaut}" class="text-light link-underline link-underline-opacity-0
+    <a sec:authorize="isAuthenticated()" th:href="@{/astronauts/add}" th:text="#{nav.addAstronaut}" class="text-light link-underline link-underline-opacity-0
     link-underline-opacity-100-hover"></a>
-    <a th:href="@{/missions/add}" th:text="#{nav.addMission}" class="text-light link-underline link-underline-opacity-0
+    <a sec:authorize="isAuthenticated()" th:href="@{/missions/add}" th:text="#{nav.addMission}" class="text-light link-underline link-underline-opacity-0
     link-underline-opacity-100-hover"></a>
     <a th:href="@{/sealion}" th:text="#{nav.sealion}" class="text-light link-underline link-underline-opacity-0
     link-underline-opacity-100-hover"></a>
+    <div class="ms-auto d-flex align-items-center gap-2 text-light">
+      <a sec:authorize="isAnonymous()" th:href="@{/login}" class="btn btn-sm btn-outline-light">Log in</a>
+      <span sec:authorize="isAuthenticated()">
+        Logged in as <strong sec:authentication="name"></strong>
+      </span>
+      <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" class="m-0">
+        <button type="submit" class="btn btn-sm btn-outline-light">Log out</button>
+      </form>
+    </div>
   </nav>
   <h1 th:text="#{addAstronaut.heading}" class="text-light"></h1>
 </header>
 <div class="container-fluid">
   <div class="row min-vh-100 align-items-center justify-content-center w-100">
     <div class="col-3 border border-5 border-black rounded-4 overflow-hidden">
-      <form action="/astronauts/add" method="post" class="p-3" th:object="${astronaut}">
+      <form th:action="@{/astronauts/add}" method="post" class="p-3" th:object="${astronaut}">
         <label th:for="${#ids.next('fullName')}" th:text="#{addAstronaut.fullName}" class="form-label"></label>
         <input type="text" th:field="*{fullName}" class="form-control"
                th:classappend="${#fields.hasErrors('fullName')} ? 'is-invalid'">

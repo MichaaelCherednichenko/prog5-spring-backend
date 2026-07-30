@@ -16,6 +16,8 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-thymeleaf")
     implementation("org.springframework.boot:spring-boot-starter-validation")
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+    implementation("org.springframework.boot:spring-boot-starter-security")
+    runtimeOnly("org.thymeleaf.extras:thymeleaf-extras-springsecurity6")
     implementation("org.webjars:bootstrap:5.3.8")
     implementation("org.webjars.npm:bootstrap-icons:1.11.3")
     implementation("org.webjars:webjars-locator-core:0.59")

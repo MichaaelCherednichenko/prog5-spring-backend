@@ -19,7 +19,7 @@
 <div class="container-fluid">
     <div class="row min-vh-100 align-items-center justify-content-center w-100">
         <div class="col-3 border border-5 border-black rounded-4 overflow-hidden m-3">
-            <form action="/missions/add" method="post" class="p-3" th:object="${mission}">
+            <form th:action="@{/missions/add}" method="post" class="p-3" th:object="${mission}">
                 <label th:for="${#ids.next('name')}" th:text="#{addMission.name}" class="form-label"></label>
                 <input type="text" th:field="*{name}" class="form-control"
                        th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'">
