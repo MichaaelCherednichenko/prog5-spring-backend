@@ -19,9 +19,9 @@
     link-underline-opacity-100-hover"></a>
     <a th:href="@{/missions}" th:text="#{nav.missions}" class="text-light link-underline link-underline-opacity-0
     link-underline-opacity-100-hover"></a>
-    <a sec:authorize="isAuthenticated()" th:href="@{/astronauts/add}" th:text="#{nav.addAstronaut}" class="text-light link-underline link-underline-opacity-0
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/astronauts/add}" th:text="#{nav.addAstronaut}" class="text-light link-underline link-underline-opacity-0
     link-underline-opacity-100-hover"></a>
-    <a sec:authorize="isAuthenticated()" th:href="@{/missions/add}" th:text="#{nav.addMission}" class="text-light link-underline link-underline-opacity-0
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/missions/add}" th:text="#{nav.addMission}" class="text-light link-underline link-underline-opacity-0
     link-underline-opacity-100-hover"></a>
     <a th:href="@{/sealion}" th:text="#{nav.sealion}" class="text-light link-underline link-underline-opacity-0
     link-underline-opacity-100-hover"></a>

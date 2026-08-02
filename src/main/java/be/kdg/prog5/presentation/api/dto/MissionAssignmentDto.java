@@ -7,6 +7,7 @@ public record MissionAssignmentDto(
         int astronautId,
         String astronautName,
         CrewRole role,
-        int crewPosition
+        int crewPosition,
+        String ownerUsername
 ) {
 }

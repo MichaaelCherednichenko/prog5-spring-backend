@@ -18,7 +18,7 @@ public class ApplicationUserService {
         return applicationUserRepository.findByUsername(username);
     }
 
-    public void addUser(ApplicationUser user) {
-        applicationUserRepository.save(user);
+    public ApplicationUser addUser(ApplicationUser user) {
+        return applicationUserRepository.save(user);
     }
 }

@@ -14,9 +14,12 @@ public interface MissionAssignmentRepository extends JpaRepository<MissionAssign
     @Query("""
             select assignment from MissionAssignment assignment
             join fetch assignment.astronaut
+            join fetch assignment.owner
             where assignment.id = :id and assignment.mission.id = :missionId
             """)
     Optional<MissionAssignment> findByIdAndMissionId(int id, int missionId);
 
     boolean existsByMissionIdAndAstronautId(int missionId, int astronautId);
+
+    boolean existsByIdAndOwnerUsername(int id, String username);
 }

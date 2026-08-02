@@ -24,6 +24,7 @@ public interface MissionRepository extends JpaRepository<Mission, Integer> {
             select distinct m from Mission m
             left join fetch m.assignments ma
             left join fetch ma.astronaut
+            left join fetch ma.owner
             where m.id = :id
             """)
     Optional<Mission> findByIdWithAssignments(int id);

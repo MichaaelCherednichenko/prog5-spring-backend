@@ -14,13 +14,16 @@ public class MissionService {
     private final AstronautRepository astronautRepository;
     private final MissionAssignmentRepository assignmentRepository;
     private final SpacecraftRepository spacecraftRepository;
+    private final ApplicationUserRepository applicationUserRepository;
 
     public MissionService(MissionRepository missionRepository, AstronautRepository astronautRepository,
-                          MissionAssignmentRepository assignmentRepository, SpacecraftRepository spacecraftRepository) {
+                          MissionAssignmentRepository assignmentRepository, SpacecraftRepository spacecraftRepository,
+                          ApplicationUserRepository applicationUserRepository) {
         this.missionRepository = missionRepository;
         this.astronautRepository = astronautRepository;
         this.assignmentRepository = assignmentRepository;
         this.spacecraftRepository = spacecraftRepository;
+        this.applicationUserRepository = applicationUserRepository;
     }
 
     public List<Mission> getMissions() {
@@ -36,10 +39,13 @@ public class MissionService {
     }
 
     @Transactional
-    public void insertFormMission(Mission mission, Astronaut astronaut) {
+    public void insertFormMission(Mission mission, Astronaut astronaut, String username) {
         if (astronaut.getId() == 0) astronautRepository.save(astronaut);
         missionRepository.save(mission);
-        assignmentRepository.save(new MissionAssignment(mission, astronaut, CrewRole.MISSION_SPECIALIST, 1));
+        ApplicationUser owner = applicationUserRepository.findByUsername(username)
+                .orElseThrow(() -> new IllegalStateException("Authenticated user was not found"));
+        assignmentRepository.save(
+                new MissionAssignment(mission, astronaut, CrewRole.MISSION_SPECIALIST, 1, owner));
     }
 
     @Transactional

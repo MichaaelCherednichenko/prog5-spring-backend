@@ -12,6 +12,7 @@ import java.util.List;
 public interface MissionAssignmentMapper {
     @Mapping(target = "astronautId", source = "astronaut.id")
     @Mapping(target = "astronautName", source = "astronaut.fullName")
+    @Mapping(target = "ownerUsername", source = "owner.username")
     MissionAssignmentDto toMissionAssignmentDto(MissionAssignment assignment);
 
     List<MissionAssignmentDto> toMissionAssignmentDtoList(List<MissionAssignment> assignments);

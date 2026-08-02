@@ -5,10 +5,13 @@ import be.kdg.prog5.presentation.viewmodels.AstronautViewModel;
 import be.kdg.prog5.presentation.viewmodels.MissionViewModel;
 import be.kdg.prog5.service.AstronautService;
 import be.kdg.prog5.service.MissionService;
+import be.kdg.prog5.security.annotations.AdminOnly;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
@@ -37,6 +40,7 @@ public class MissionController {
     }
 
     @GetMapping("/add")
+    @AdminOnly
     public String addMission(Model model) {
         model.addAttribute("types", MissionType.values());
         model.addAttribute("specializations", AstronautSpecialization.values());
@@ -66,7 +70,12 @@ public class MissionController {
     }
 
     @PostMapping("/add")
-    public String addMission(@Valid @ModelAttribute("mission") MissionViewModel mvm, BindingResult errors, Model model) {
+    @AdminOnly
+    public String addMission(
+            @Valid @ModelAttribute("mission") MissionViewModel mvm,
+            BindingResult errors,
+            Model model,
+            @AuthenticationPrincipal UserDetails userDetails) {
         Mission mission = new Mission(mvm.getName(), mvm.getMissionType(), mvm.getLaunchDate(), mvm.getDurationDays(),
                 mvm.getBudget(), mvm.isSuccess(), null);
         Astronaut astronaut;
@@ -91,18 +100,20 @@ public class MissionController {
             model.addAttribute("astronauts", astronautService.getAstronauts());
             return "addMission";
         }
-        missionService.insertFormMission(mission, astronaut);
+        missionService.insertFormMission(mission, astronaut, userDetails.getUsername());
         log.debug("Mission added: {}", mvm.getName());
         return "redirect:/missions";
     }
 
     @PostMapping("/{id}/delete")
+    @AdminOnly
     public String deleteMission(@PathVariable int id) {
         missionService.deleteMissionById(id);
         return "redirect:/missions";
     }
 
     @PostMapping("/{id}/deletespacecraft")
+    @AdminOnly
     public String deleteSpacecraft(@PathVariable int id) {
         missionService.deleteSpacecraftById(id);
         return "redirect:/missions";

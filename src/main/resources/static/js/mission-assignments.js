@@ -6,6 +6,10 @@ const astronautInput = document.querySelector("#assignment-astronaut");
 const roleInput = document.querySelector("#assignment-role");
 const positionInput = document.querySelector("#assignment-position");
 const missionId = assignmentSection.dataset.missionId;
+const currentUsername = document.querySelector("#current-username").textContent;
+const isAdmin = document.querySelector("#admin-marker") !== null;
+const csrfToken = document.querySelector("meta[name='_csrf']").content;
+const csrfHeader = document.querySelector("meta[name='_csrf_header']").content;
 
 loadAssignments();
 assignmentForm.addEventListener("submit", addAssignment);
@@ -49,6 +53,10 @@ function createAssignmentItem(assignment) {
     astronautLink.textContent = assignment.astronautName;
     astronautLink.classList.add("d-block", "mb-2");
 
+    const owner = document.createElement("small");
+    owner.classList.add("d-block", "text-muted", "mb-2");
+    owner.textContent = `Managed by ${assignment.ownerUsername}`;
+
     const roleSelect = createRoleSelect(assignment.role);
 
     const position = document.createElement("input");
@@ -56,6 +64,14 @@ function createAssignmentItem(assignment) {
     position.min = "1";
     position.value = assignment.crewPosition;
     position.classList.add("form-control", "form-control-sm", "mb-2");
+
+    const canManage = isAdmin || assignment.ownerUsername === currentUsername;
+    if (!canManage) {
+        roleSelect.disabled = true;
+        position.disabled = true;
+        item.append(astronautLink, owner, roleSelect, position);
+        return item;
+    }
 
     const saveButton = document.createElement("button");
     saveButton.type = "button";
@@ -74,7 +90,7 @@ function createAssignmentItem(assignment) {
     buttonRow.classList.add("d-flex", "gap-2");
     buttonRow.append(saveButton, deleteButton);
 
-    item.append(astronautLink, roleSelect, position, buttonRow);
+    item.append(astronautLink, owner, roleSelect, position, buttonRow);
     return item;
 }
 
@@ -93,7 +109,8 @@ async function addAssignment(event) {
         method: "POST",
         headers: {
             Accept: "application/json",
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            [csrfHeader]: csrfToken
         },
         body: JSON.stringify({
             astronautId: Number(astronautInput.value),
@@ -120,7 +137,8 @@ async function updateAssignment(assignmentId, role, crewPosition) {
             method: "PATCH",
             headers: {
                 Accept: "application/json",
-                "Content-Type": "application/merge-patch+json"
+                "Content-Type": "application/merge-patch+json",
+                [csrfHeader]: csrfToken
             },
             body: JSON.stringify({role, crewPosition})
         }
@@ -138,7 +156,8 @@ async function deleteAssignment(assignmentId, item) {
             {
                 method: "DELETE",
                 headers: {
-                    Accept: "application/json"
+                    Accept: "application/json",
+                    [csrfHeader]: csrfToken
                 }
             }
         );

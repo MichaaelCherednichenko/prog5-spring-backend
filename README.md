@@ -37,19 +37,6 @@ Stop Spring Boot with Ctrl+C.
 Stop the PostgreSQL container with:
 docker compose down
 
-## Week 4
-
-The following users are created by the seeding routine:
-
-- Login: `KingOfThisApplication` — Password: `yesking`
-- Login: `MerePeasant` — Password: `iamworthnothing`
-
-[Public page — astronauts](http://localhost:8080/astronauts)
-
-[Authentication required — add an astronaut](http://localhost:8080/astronauts/add)
-
-The public mission detail pages show general mission information to everyone. Logged-in users additionally see the astronaut assignments, crew roles, and crew positions.
-
 ## Week 2
 
 ### Fetching assignments for an existing mission - OK
@@ -315,3 +302,35 @@ Response:
 HTTP/1.1 404 Not Found
 Content-Length: 0
 ```
+
+## Week 4
+
+The following users are created by the seeding routine:
+
+- Login: `KingOfThisApplication` — Password: `yesking`
+- Login: `MerePeasant` — Password: `iamworthnothing`
+
+[Public page — astronauts](http://localhost:8080/astronauts)
+
+[Authentication required — add an astronaut](http://localhost:8080/astronauts/add)
+
+The public mission detail pages show general mission information to everyone. Logged-in users additionally see the astronaut assignments, crew roles, and crew positions.
+
+## Week 5
+
+Seeded users:
+
+- `KingOfThisApplication` / `yesking` — **ADMIN**
+- `MerePeasant` / `iamworthnothing` — **USER**
+
+Access overview:
+
+- **Unauthenticated users:** can browse astronauts, missions, spacecraft information, and the sea-lion page. They cannot view mission assignments or create, update, or delete records.
+- **USER (Peasant):** has the public permissions, can view all mission assignments, create new assignments owned by their account, and update or delete only their own assignments.
+- **ADMIN (King):** can manage every mission assignment, regardless of its owner, and can also create and delete missions and astronauts.
+
+Mission assignments have a persisted owner association with `ApplicationUser`. New assignments are automatically connected to the signed-in user. The backend permits updates and deletions only when that user owns the assignment or has the ADMIN role. Seeded assignments are divided between King and Peasant so this can be tested immediately.
+
+[Mission detail with information hidden from unauthenticated users](http://localhost:8080/missions/1)
+
+[Mission assignments and ownership controls](http://localhost:8080/missions/1)

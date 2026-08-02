@@ -25,14 +25,20 @@ public class MissionAssignment {
     @Column(name = "crew_position", nullable = false)
     private int crewPosition;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "owner_id")
+    private ApplicationUser owner;
+
     protected MissionAssignment() {
     }
 
-    public MissionAssignment(Mission mission, Astronaut astronaut, CrewRole role, int crewPosition) {
+    public MissionAssignment(
+            Mission mission, Astronaut astronaut, CrewRole role, int crewPosition, ApplicationUser owner) {
         this.mission = mission;
         this.astronaut = astronaut;
         this.role = role;
         this.crewPosition = crewPosition;
+        assignOwner(owner);
     }
 
     public int getId() {
@@ -53,6 +59,15 @@ public class MissionAssignment {
 
     public int getCrewPosition() {
         return crewPosition;
+    }
+
+    public ApplicationUser getOwner() {
+        return owner;
+    }
+
+    public void assignOwner(ApplicationUser owner) {
+        this.owner = owner;
+        owner.addMissionAssignment(this);
     }
 
     public void changeRole(CrewRole role) {

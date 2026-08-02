@@ -4,6 +4,7 @@ import be.kdg.prog5.domain.Astronaut;
 import be.kdg.prog5.domain.AstronautSpecialization;
 import be.kdg.prog5.presentation.viewmodels.AstronautViewModel;
 import be.kdg.prog5.service.AstronautService;
+import be.kdg.prog5.security.annotations.AdminOnly;
 import jakarta.validation.Valid;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
@@ -34,6 +35,7 @@ public class AstronautController {
     }
 
     @GetMapping("/add")
+    @AdminOnly
     public String addAstronaut(Model model) {
         model.addAttribute("astronaut", new AstronautViewModel());
         model.addAttribute("specializations", AstronautSpecialization.values());
@@ -61,6 +63,7 @@ public class AstronautController {
     }
 
     @PostMapping("/add")
+    @AdminOnly
     public String addAstronaut(@Valid @ModelAttribute("astronaut") AstronautViewModel vm, BindingResult errors,
                                Model model) {
         if (errors.hasErrors()) {
@@ -78,6 +81,7 @@ public class AstronautController {
     }
 
     @PostMapping("/{id}/delete")
+    @AdminOnly
     public String deleteAstronaut(@PathVariable int id) {
         astronautService.deleteAstronautById(id);
         return "redirect:/astronauts";

@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
         th:href="@{/webjars/bootstrap-icons/1.11.3/font/bootstrap-icons.css}">
   <link rel="stylesheet" th:href="@{/css/styles.css}">
+  <meta sec:authorize="isAuthenticated()" name="_csrf" th:content="${_csrf.token}">
+  <meta sec:authorize="isAuthenticated()" name="_csrf_header" th:content="${_csrf.headerName}">
   <script defer th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}"
           src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script sec:authorize="isAuthenticated()" defer th:src="@{/js/mission-assignments.js}"></script>
@@ -46,7 +48,7 @@
                       <a th:href="@{/missions/{id}(id=${m.id})}" th:text="${m.name}"></a>
                       <span th:if="${!stat.last}">, </span>
                     </span>
-                    <form sec:authorize="isAuthenticated()" th:action="@{/missions/{id}/deletespacecraft(id=${mission.spacecraft.id})}"
+                    <form sec:authorize="hasRole('ADMIN')" th:action="@{/missions/{id}/deletespacecraft(id=${mission.spacecraft.id})}"
                           method="post">
                       <button type="submit" class="btn btn-sm btn-outline-danger m-1">
                         <i class="bi bi-trash"></i>
@@ -57,7 +59,7 @@
               </div>
               </div>
               <div class="mt-3">
-                <form sec:authorize="isAuthenticated()" th:action="@{/missions/{id}/delete(id=${mission.getId()})}" method="post">
+                <form sec:authorize="hasRole('ADMIN')" th:action="@{/missions/{id}/delete(id=${mission.getId()})}" method="post">
                   <button type="submit" class="btn btn-sm btn-outline-danger mb-3">
                     <i class="bi bi-trash"></i> Delete mission
                   </button>
@@ -90,6 +92,8 @@
                   <span th:text="${mission.isSuccess()}"></span>
                 </div>
                 <div sec:authorize="isAuthenticated()" id="mission-assignments" th:data-mission-id="${mission.id}" class="border border-3 border-black rounded-4 p-1 mt-2">
+                  <span id="current-username" sec:authentication="name" hidden></span>
+                  <span id="admin-marker" sec:authorize="hasRole('ADMIN')" hidden></span>
                   <strong>Astronauts assigned:</strong>
                   <ul id="assignment-list" class="list-unstyled mb-0"></ul>
                   <p id="assignment-message" class="mb-0"></p>
