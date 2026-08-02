@@ -12,6 +12,8 @@ Start the PostgreSQL database
 From the project root:
 docker compose up -d
 
+This starts both the development database on port `5434` and the isolated test database on port `5435`.
+
 Build the application
 
 On macOS or Linux:
@@ -19,6 +21,16 @@ On macOS or Linux:
 
 On Windows:
 gradlew.bat clean build
+
+Run the tests
+
+The test database must be running. From the project root:
+
+On macOS or Linux:
+./gradlew test
+
+On Windows:
+gradlew.bat test
 
 Run the application
 
@@ -36,6 +48,16 @@ Stop the application
 Stop Spring Boot with Ctrl+C.
 Stop the PostgreSQL container with:
 docker compose down
+
+## Week 6
+
+The application uses the default profile for normal development and the `test` profile for integration tests.
+
+- The default profile connects to the development PostgreSQL database at `localhost:5434/app`, executes `src/main/resources/sql/data.sql`, and runs `ApplicationUserSeeder`.
+- The test profile is activated with `@ActiveProfiles("test")` and connects to the separate PostgreSQL database at `localhost:5435/app_test`.
+- `src/test/resources/application-test.properties` disables SQL seeding and recreates the test schema for the test run.
+- `ApplicationUserSeeder` is annotated with `@Profile("!test")`, so development users and assignment ownership are not inserted during tests.
+- Every test creates its own predictable Arrange data in `@BeforeEach` and removes data left by the preceding test.
 
 ## Week 2
 

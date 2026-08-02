@@ -8,7 +8,6 @@ import be.kdg.prog5.domain.MissionAssignment;
 import be.kdg.prog5.exceptions.DuplicateAssignmentException;
 import be.kdg.prog5.exceptions.ResourceNotFoundException;
 import be.kdg.prog5.repository.AstronautRepository;
-import be.kdg.prog5.repository.ApplicationUserRepository;
 import be.kdg.prog5.repository.MissionAssignmentRepository;
 import be.kdg.prog5.repository.MissionRepository;
 import org.springframework.stereotype.Service;
@@ -28,7 +27,7 @@ public class MissionAssignmentService {
             MissionRepository missionRepository,
             AstronautRepository astronautRepository,
             MissionAssignmentRepository assignmentRepository,
-            ApplicationUserRepository applicationUserRepository, ApplicationUserService applicationUserService) {
+            ApplicationUserService applicationUserService) {
         this.missionRepository = missionRepository;
         this.astronautRepository = astronautRepository;
         this.assignmentRepository = assignmentRepository;
