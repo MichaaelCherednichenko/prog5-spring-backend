@@ -32,6 +32,8 @@ On macOS or Linux:
 On Windows:
 gradlew.bat test
 
+The command runs the entire repository, service, MVC, REST API, and authorization test suite with the `test` profile. The profile is activated by `@ActiveProfiles("test")` in the integration test classes.
+
 Run the application
 
 On macOS or Linux:
@@ -48,16 +50,6 @@ Stop the application
 Stop Spring Boot with Ctrl+C.
 Stop the PostgreSQL container with:
 docker compose down
-
-## Week 6
-
-The application uses the default profile for normal development and the `test` profile for integration tests.
-
-- The default profile connects to the development PostgreSQL database at `localhost:5434/app`, executes `src/main/resources/sql/data.sql`, and runs `ApplicationUserSeeder`.
-- The test profile is activated with `@ActiveProfiles("test")` and connects to the separate PostgreSQL database at `localhost:5435/app_test`.
-- `src/test/resources/application-test.properties` disables SQL seeding and recreates the test schema for the test run.
-- `ApplicationUserSeeder` is annotated with `@Profile("!test")`, so development users and assignment ownership are not inserted during tests.
-- Every test creates its own predictable Arrange data in `@BeforeEach` and removes data left by the preceding test.
 
 ## Week 2
 
@@ -356,3 +348,26 @@ Mission assignments have a persisted owner association with `ApplicationUser`. N
 [Mission detail with information hidden from unauthenticated users](http://localhost:8080/missions/1)
 
 [Mission assignments and ownership controls](http://localhost:8080/missions/1)
+
+## Week 6
+
+The application uses the default profile for normal development and the `test` profile for integration tests.
+
+- The default profile connects to the development PostgreSQL database at `localhost:5434/app`, executes `src/main/resources/sql/data.sql`, and runs `ApplicationUserSeeder`.
+- The test profile is activated with `@ActiveProfiles("test")` and connects to the separate PostgreSQL database at `localhost:5435/app_test`.
+- `src/test/resources/application-test.properties` disables SQL seeding and recreates the test schema for the test run.
+- `ApplicationUserSeeder` is annotated with `@Profile("!test")`, so development users and assignment ownership are not inserted during tests.
+- Every test creates its own predictable Arrange data in `@BeforeEach` and removes data left by the preceding test.
+
+## Week 8
+
+All presentation-layer integration tests run with Spring Security enabled and use the isolated `test` PostgreSQL database.
+
+- MVC integration tests: `MissionControllerTest`
+- REST API integration tests: `MissionRestControllerTest`
+- Role verification tests: `MissionAssignmentAuthorizationTest`
+
+`MissionAssignmentAuthorizationTest` verifies PATCH and DELETE for an anonymous user, the assignment owner, another regular user, and an administrator. All modifying MockMvc requests include a valid CSRF token.
+
+Code coverage screenshot:
+![img.png](week_8_test_coverage.png)

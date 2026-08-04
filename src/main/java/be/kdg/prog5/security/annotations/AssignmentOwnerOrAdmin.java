@@ -9,6 +9,6 @@ import java.lang.annotation.Target;
 
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
-@PreAuthorize("@missionAssignmentAuthorization.canManage(#assignmentId, authentication)")
+@PreAuthorize("@missionAssignmentAuthorization.canManage(#assignmentId, #userDetails)")
 public @interface AssignmentOwnerOrAdmin {
 }

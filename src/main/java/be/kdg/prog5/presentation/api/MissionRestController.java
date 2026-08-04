@@ -58,7 +58,8 @@ public class MissionRestController {
     public ResponseEntity<MissionAssignmentDto> updateAssignment(
             @PathVariable int missionId,
             @PathVariable int assignmentId,
-            @RequestBody @Valid UpdateMissionAssignmentDto assignmentDto) {
+            @RequestBody @Valid UpdateMissionAssignmentDto assignmentDto,
+            @AuthenticationPrincipal UserDetails userDetails) {
         MissionAssignment assignment = assignmentService.updateAssignment(
                         missionId,
                         assignmentId,
@@ -72,7 +73,8 @@ public class MissionRestController {
     @AssignmentOwnerOrAdmin
     public ResponseEntity<Void> deleteAssignment(
             @PathVariable int missionId,
-            @PathVariable int assignmentId) {
+            @PathVariable int assignmentId,
+            @AuthenticationPrincipal UserDetails userDetails) {
         assignmentService.deleteAssignment(missionId, assignmentId);
         return ResponseEntity.noContent().build();
     }
