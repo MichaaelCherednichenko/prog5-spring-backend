@@ -381,4 +381,4 @@ The full test suite is still executed locally with `./gradlew test`.
 
 `MissionRestControllerUnitTest` tests the POST assignment endpoint with mocked service and mapper dependencies. `MissionAssignmentServiceUnitTest` tests `addAssignment` and `updateAssignment` with mocked repository and service dependencies.
 
-[Recent GitLab pipeline and test report (not yet there)]()
+[Recent GitLab pipeline and test report](https://gitlab.com/kdg-ti/programming-5/projects-25-26/acs201/michael.cherednichenko/spring-backend/-/pipelines/2734510198)
