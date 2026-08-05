@@ -371,3 +371,14 @@ All presentation-layer integration tests run with Spring Security enabled and us
 
 Code coverage screenshot:
 ![img.png](week_8_test_coverage.png)
+
+## Week 9
+
+The full test suite is still executed locally with `./gradlew test`.
+
+- Mocking tests: `MissionRestControllerUnitTest` and `MissionAssignmentServiceUnitTest`
+- `verify` tests: `MissionRestControllerUnitTest` and `MissionAssignmentServiceUnitTest`
+
+`MissionRestControllerUnitTest` tests the POST assignment endpoint with mocked service and mapper dependencies. `MissionAssignmentServiceUnitTest` tests `addAssignment` and `updateAssignment` with mocked repository and service dependencies.
+
+[Recent GitLab pipeline and test report (not yet there)]()

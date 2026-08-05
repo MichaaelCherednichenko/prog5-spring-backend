@@ -1,0 +1,47 @@
+image: eclipse-temurin:21-jdk-alpine
+
+stages:
+  - build
+  - test
+
+variables:
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+
+cache: &shared_cache
+  key: "$CI_COMMIT_REF_SLUG"
+  paths:
+    - .gradle/
+    - build/
+
+build-job:
+  stage: build
+  script:
+    - ./gradlew assemble --no-daemon
+  cache:
+    <<: *shared_cache
+    policy: push
+  artifacts:
+    paths:
+      - build/libs/
+
+test-job:
+  stage: test
+  services:
+    - name: postgres:16.1-alpine
+      alias: postgres
+  variables:
+    POSTGRES_DB: app_test
+    POSTGRES_USER: spring
+    POSTGRES_PASSWORD: spring
+    CI_DB_HOST_PORT: postgres:5432
+  script:
+    - ./gradlew test --no-daemon
+  cache:
+    <<: *shared_cache
+    policy: pull
+  artifacts:
+    when: always
+    reports:
+      junit: build/test-results/test/**/TEST-*.xml
+    paths:
+      - build/reports/tests/test/
