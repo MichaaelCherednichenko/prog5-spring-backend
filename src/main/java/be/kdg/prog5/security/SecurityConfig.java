@@ -10,6 +10,10 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+import static org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher.pathPattern;
 
 @Configuration
 @EnableWebSecurity
@@ -23,6 +27,11 @@ public class SecurityConfig {
                         .permitAll()
                         .requestMatchers("/astronauts/add", "/missions/add")
                         .hasRole("ADMIN")
+                        // Public only so the separate Week 10 Client can test its search and add calls.
+                        .requestMatchers(HttpMethod.GET, "/api/astronauts")
+                        .permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/astronauts")
+                        .permitAll()
                         .requestMatchers("/api/**")
                         .authenticated()
                         .requestMatchers(HttpMethod.GET, "/", "/login", "/astronauts", "/astronauts/filter",
@@ -31,6 +40,11 @@ public class SecurityConfig {
                         .anyRequest()
                         .authenticated()
                 )
+                .cors(cors -> {})
+                .csrf(csrf -> csrf.ignoringRequestMatchers(
+                        // CSRF is ignored only for the POST called by the separate Week 10 Client.
+                        pathPattern(HttpMethod.POST, "/api/astronauts")
+                ))
                 .formLogin(formLogin -> formLogin
                         .loginPage("/login")
                         .defaultSuccessUrl("/astronauts", true)
@@ -56,5 +70,17 @@ public class SecurityConfig {
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
+    }
+
+    @Bean
+    public WebMvcConfigurer corsConfigurer() {
+        return new WebMvcConfigurer() {
+            @Override
+            public void addCorsMappings(CorsRegistry registry) {
+                registry.addMapping("/api/astronauts")
+                        .allowedOrigins("http://localhost:9000")
+                        .allowedMethods(HttpMethod.GET.name(), HttpMethod.POST.name());
+            }
+        };
     }
 }

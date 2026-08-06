@@ -33,8 +33,8 @@ public class AstronautService {
     }
 
     @Transactional
-    public void addAstronaut(Astronaut astronaut) {
-        repository.save(astronaut);
+    public Astronaut addAstronaut(Astronaut astronaut) {
+        return repository.save(astronaut);
     }
 
     @Transactional
