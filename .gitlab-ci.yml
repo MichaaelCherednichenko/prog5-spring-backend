@@ -7,11 +7,15 @@ stages:
 variables:
   GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
 
+before_script:
+  - apk add --no-cache nodejs npm
+
 cache: &shared_cache
   key: "$CI_COMMIT_REF_SLUG"
   paths:
     - .gradle/
     - build/
+    - node_modules/
 
 build-job:
   stage: build

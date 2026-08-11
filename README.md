@@ -16,6 +16,18 @@ This starts both the development database on port `5434` and the isolated test d
 
 Build the application
 
+The embedded frontend is built automatically as part of the Gradle build. After changing `package.json`, install its npm dependencies with:
+
+```shell
+./gradlew npmInstall
+```
+
+To build only the frontend bundles, use:
+
+```shell
+./gradlew npm_run_build
+```
+
 On macOS or Linux:
 ./gradlew clean build
 
@@ -382,3 +394,22 @@ The full test suite is still executed locally with `./gradlew test`.
 `MissionRestControllerUnitTest` tests the POST assignment endpoint with mocked service and mapper dependencies. `MissionAssignmentServiceUnitTest` tests `addAssignment` and `updateAssignment` with mocked repository and service dependencies.
 
 [Recent GitLab pipeline and test report](https://gitlab.com/kdg-ti/programming-5/projects-25-26/acs201/michael.cherednichenko/spring-backend/-/pipelines/2734510198/test_report?job_name=test-job)
+
+## Week 11
+
+### Bootstrap icon
+
+The **person-plus-fill** icon appears in the heading and submit button of the [Add astronaut page](http://localhost:8080/astronauts/add).
+
+- Source: `src/main/resources/templates/addAstronaut.html`
+
+### Custom client-side validation
+
+The [Add astronaut form](http://localhost:8080/astronauts/add) is validated with Joi before it is submitted. Submit invalid data to see field-specific feedback while the server-side validation remains available as a second layer.
+
+- Source: `src/main/js/add-astronaut.js`
+
+### Additional JavaScript dependencies
+
+- **Day.js:** on the [Add astronaut page](http://localhost:8080/astronauts/add), choose a birth date to display the astronaut's current age. Source: `src/main/js/add-astronaut.js`.
+- **Anime.js:** open the [Add astronaut page](http://localhost:8080/astronauts/add) to see the form enter smoothly, or submit invalid data to see the form shake. Source: `src/main/js/add-astronaut.js`.

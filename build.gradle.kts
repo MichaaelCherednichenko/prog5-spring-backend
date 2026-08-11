@@ -2,6 +2,7 @@ plugins {
     id("java")
     id("org.springframework.boot") version "4.0.6"
     id("io.spring.dependency-management") version "1.1.7"
+    id("com.github.node-gradle.node") version "7.1.0"
 }
 
 group = "be.kdg.prog5"
@@ -18,9 +19,6 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     implementation("org.springframework.boot:spring-boot-starter-security")
     runtimeOnly("org.thymeleaf.extras:thymeleaf-extras-springsecurity6")
-    implementation("org.webjars:bootstrap:5.3.8")
-    implementation("org.webjars.npm:bootstrap-icons:1.11.3")
-    implementation("org.webjars:webjars-locator-core:0.59")
     implementation("org.mapstruct:mapstruct:1.6.3")
     annotationProcessor("org.mapstruct:mapstruct-processor:1.6.3")
     runtimeOnly("org.postgresql:postgresql")
@@ -31,3 +29,14 @@ dependencies {
 }
 
 tasks.withType<Test> { useJUnitPlatform() }
+
+val homebrewNpm = file("/usr/local/bin/npm")
+if (homebrewNpm.exists()) {
+    node {
+        npmCommand.set(homebrewNpm.absolutePath)
+    }
+}
+
+tasks.named<Copy>("processResources") {
+    dependsOn("npm_run_build")
+}

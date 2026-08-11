@@ -1,0 +1,39 @@
+{
+    "name": "spring-backend-frontend",
+    "version": "0.1.0",
+    "description": "Embedded frontend for the Programming 5 Spring Boot application",
+    "repository": {
+        "type": "git",
+        "url": "https://gitlab.com/kdg-ti/programming-5/projects-25-26/acs201/michael.cherednichenko/spring-backend.git"
+    },
+    "private": true,
+    "license": "MIT",
+    "author": "Michael Cherednichenko",
+    "type": "module",
+    "dependencies": {
+        "@popperjs/core": "^2.11.8",
+        "animejs": "^4.2.2",
+        "bootstrap": "^5.3.8",
+        "bootstrap-icons": "^1.13.1",
+        "dayjs": "^1.11.19",
+        "joi": "^18.0.2"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "css-loader": "^7.1.4",
+        "dprint": "^0.55.2",
+        "eslint": "^10.8.1",
+        "globals": "^17.9.0",
+        "mini-css-extract-plugin": "^2.10.2",
+        "sass": "1.78.0",
+        "sass-loader": "^16.0.8",
+        "webpack": "^5.106.2",
+        "webpack-cli": "^7.0.2"
+    },
+    "scripts": {
+        "build": "webpack",
+        "lint": "eslint .",
+        "format": "dprint check",
+        "format:fix": "dprint fmt"
+    }
+}

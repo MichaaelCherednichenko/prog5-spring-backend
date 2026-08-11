@@ -1,0 +1,40 @@
+@use 'variables' as *;
+@import 'bootstrap/scss/bootstrap';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+@mixin status-background($color) {
+    background-color: rgba($color, 0.7);
+}
+
+body {
+    background-color: $body-bg;
+}
+
+$status-colors: (
+    'success': $success,
+    'failed': $danger,
+    'active': $success,
+    'retired': $danger
+);
+
+@each $name, $color in $status-colors {
+    .#{$name} {
+        @include status-background($color);
+    }
+}
+
+.history {
+    color: $success;
+}
+
+header {
+    nav {
+        a {
+            transition: opacity 150ms ease-in-out;
+
+            &:hover {
+                opacity: 0.8;
+            }
+        }
+    }
+}

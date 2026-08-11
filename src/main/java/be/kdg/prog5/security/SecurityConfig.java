@@ -23,7 +23,7 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auths -> auths
-                        .requestMatchers("/css/**", "/images/**", "/js/**", "/webjars/**", "/favicon.ico")
+                        .requestMatchers("/css/**", "/images/**", "/js/**", "/fonts/**", "/favicon.ico")
                         .permitAll()
                         .requestMatchers("/astronauts/add", "/missions/add")
                         .hasRole("ADMIN")

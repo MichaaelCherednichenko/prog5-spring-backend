@@ -1,0 +1,14 @@
+@use 'variables' as *;
+
+#add-astronaut-form {
+    .age-preview {
+        min-height: 1.5rem;
+        margin-top: 0.25rem;
+        color: $primary;
+        font-weight: 600;
+    }
+
+    .bi-person-plus-fill {
+        margin-right: 0.35rem;
+    }
+}

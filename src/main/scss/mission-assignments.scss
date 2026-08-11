@@ -1,0 +1,13 @@
+@use 'variables' as *;
+
+#mission-assignments {
+    #assignment-message:not(:empty) {
+        margin-top: 0.5rem;
+        color: $danger;
+        font-weight: 600;
+    }
+
+    #assignment-list > li {
+        background-color: rgba(white, 0.35);
+    }
+}
