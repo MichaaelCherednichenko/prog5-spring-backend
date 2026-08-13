@@ -25,7 +25,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auths -> auths
                         .requestMatchers("/css/**", "/images/**", "/js/**", "/fonts/**", "/favicon.ico")
                         .permitAll()
-                        .requestMatchers("/astronauts/add", "/missions/add")
+                        .requestMatchers("/astronauts/add", "/astronauts/upload", "/missions/add")
                         .hasRole("ADMIN")
                         // Public only so the separate Week 10 Client can test its search and add calls.
                         .requestMatchers(HttpMethod.GET, "/api/astronauts")

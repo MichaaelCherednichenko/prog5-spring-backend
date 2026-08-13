@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload astronauts</title>
+    <link rel="stylesheet" th:href="@{/css/bundle-site.css}">
+    <script defer th:src="@{/js/bundle-site.js}"></script>
+</head>
+<body>
+<header class="bg-dark p-3">
+    <nav th:insert="~{addAstronaut::navigation}"></nav>
+    <h1 class="text-light">Upload astronauts from CSV</h1>
+</header>
+<main class="container py-5 min-vh-100 d-flex align-items-center">
+    <div class="row justify-content-center w-100">
+        <div class="col-lg-7 border border-3 border-dark rounded-4 p-4">
+            <p>Use these columns in this order:</p>
+            <code>fullName,birthDate,missionsCompleted,salary,specialization,active,image</code>
+            <p class="mt-3">Birth dates use <code>yyyy-MM-dd</code>. The image column may be empty.</p>
+
+            <div th:if="${inProgress}" class="alert alert-info" role="status">
+                CSV processing has started. Refresh the astronauts page later to verify the import.
+            </div>
+            <div th:if="${uploadError}" class="alert alert-danger" role="alert" th:text="${uploadError}"></div>
+
+            <form th:action="@{/astronauts/upload}" method="post" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="astronauts_csv" class="form-label">Select a CSV file</label>
+                    <input id="astronauts_csv" name="astronauts_csv" type="file" accept=".csv,text/csv"
+                           class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-upload"></i> Upload
+                </button>
+            </form>
+        </div>
+    </div>
+</main>
+<footer th:insert="~{addAstronaut::footer}"></footer>
+</body>
+</html>
