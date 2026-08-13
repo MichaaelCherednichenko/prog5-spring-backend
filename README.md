@@ -1,20 +1,27 @@
-Programming 5
-Name: Michael Cherednichenko
-Email: michael.cherednichenko@student.kdg.be
-Student ID: 0172520-54
-Academic year 2025-2026 ACS 201
-Domain entities: Astronaut, Mission, Spacecraft, MissionAssignment
+# Programming 5
 
-Build and run instructions for the CLI:
+| | |
+|---|---|
+| **Name** | Michael Cherednichenko |
+| **Email** | michael.cherednichenko@student.kdg.be |
+| **Student ID** | 0172520-54 |
+| **Academic year** | 2025–2026 |
+| **Class** | ACS 201 |
+| **Domain entities** | Astronaut, Mission, Spacecraft, MissionAssignment |
 
-Start the PostgreSQL database
+## Build and run instructions
 
-From the project root:
+### Start PostgreSQL
+
+From the project root, start the development and test databases:
+
+```shell
 docker compose up -d
+```
 
 This starts both the development database on port `5434` and the isolated test database on port `5435`.
 
-Build the application
+### Build the application
 
 The embedded frontend is built automatically as part of the Gradle build. After changing `package.json`, install its npm dependencies with:
 
@@ -22,46 +29,65 @@ The embedded frontend is built automatically as part of the Gradle build. After 
 ./gradlew npmInstall
 ```
 
-To build only the frontend bundles, use:
+To build only the frontend bundles:
 
 ```shell
 ./gradlew npm_run_build
 ```
 
-On macOS or Linux:
+Build the complete application on macOS or Linux:
+
+```shell
 ./gradlew clean build
+```
 
 On Windows:
-gradlew.bat clean build
 
-Run the tests
+```powershell
+gradlew.bat clean build
+```
+
+### Run the tests
 
 The test database must be running. From the project root:
 
 On macOS or Linux:
+
+```shell
 ./gradlew test
+```
 
 On Windows:
+
+```powershell
 gradlew.bat test
+```
 
 The command runs the entire repository, service, MVC, REST API, and authorization test suite with the `test` profile. The profile is activated by `@ActiveProfiles("test")` in the integration test classes.
 
-Run the application
+### Run the application
 
 On macOS or Linux:
+
+```shell
 ./gradlew bootRun
+```
 
 On Windows:
+
+```powershell
 gradlew.bat bootRun
+```
 
-The application is available at:
-http://localhost:8080/astronauts
+The application is available at [http://localhost:8080/astronauts](http://localhost:8080/astronauts).
 
-Stop the application
+### Stop the application
 
-Stop Spring Boot with Ctrl+C.
-Stop the PostgreSQL container with:
+Stop Spring Boot with `Ctrl+C`, then stop PostgreSQL:
+
+```shell
 docker compose down
+```
 
 ## Week 2
 

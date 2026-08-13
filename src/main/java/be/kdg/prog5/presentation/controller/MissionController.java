@@ -84,8 +84,15 @@ public class MissionController {
         } else {
             AstronautViewModel avm = mvm.getAstronaut();
 
-            if (avm.getFullName() == null || avm.getFullName().isBlank() || avm.getBirthDate() == null) {
-                errors.reject("astronautChoice", "Select an existing astronaut or fill in the new astronaut fields.");
+            if (!missionService.isAstronautChoiceValid(
+                    mvm.getAstronautId(),
+                    avm.getFullName(),
+                    avm.getBirthDate()
+            )) {
+                errors.reject(
+                        "astronautChoice",
+                        "Select an existing astronaut or fill in the new astronaut fields."
+                );
             }
 
             astronaut = new Astronaut(avm.getFullName(), avm.getBirthDate(), avm.getMissionsCompleted(),

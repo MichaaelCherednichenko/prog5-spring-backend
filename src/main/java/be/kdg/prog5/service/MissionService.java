@@ -5,6 +5,7 @@ import be.kdg.prog5.repository.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -61,4 +62,18 @@ public class MissionService {
         spacecraftRepository.delete(spacecraft);
     }
 
+
+    public boolean isAstronautChoiceValid(
+            Integer astronautId,
+            String fullName,
+            LocalDate birthDate
+    ) {
+        if (astronautId != null) {
+            return true;
+        }
+
+        return fullName != null
+                && !fullName.isBlank()
+                && birthDate != null;
+    }
 }
